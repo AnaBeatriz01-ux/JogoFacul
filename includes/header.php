@@ -1,5 +1,4 @@
-
-   <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
@@ -25,10 +24,10 @@
 
             <nav class="menu">
 
-                <a href="#">Início</a>
-                <a href="#">Sobre</a>
-                <a href="#">Contato</a>
-                <a href="#">Exemplos</a>
+                <a href="/projeto3/index.php">Início</a>
+                <a href="/projeto3/sobre.php">Sobre</a>
+                <a href="/projeto3/contato.php">Contato</a>
+                <a href="/projeto3/exemplos.php">Exemplos</a>
 
             </nav>
 
