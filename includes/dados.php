@@ -1,8 +1,5 @@
 <?php
 
-// ============================================================
-// DADOS CENTRAIS — Stellarune
-// ============================================================
 
 
 // ARRAY DE PRODUTOS
@@ -17,15 +14,15 @@ $produtos = [
         'thumb'     => 'thumb-1',
         'exemplos'  => [
             ['titulo' => 'Splash Art Fantasia',    'thumb' => 'thumb-1'],
-            ['titulo' => 'Splash Art Sci-Fi',       'thumb' => 'thumb-2'],
-            ['titulo' => 'Splash Art Contemporâneo','thumb' => 'thumb-3'],
+            ['titulo' => 'Splash Art Hoyoverse',       'thumb' => 'thumb-2'],
+            ['titulo' => 'Splash Art Próprio','thumb' => 'thumb-3'],
         ]
     ],
     [
         'id'        => 2,
         'nome'      => 'Chibi Personalizado',
         'categoria' => 'Chibi',
-        'descricao' => 'Chibis fofos do seu personagem favorito.',
+        'descricao' => 'Chibis do seu OC ou personagem favorito.',
         'preco'     => 50.00,
         'thumb'     => 'thumb-2',
         'exemplos'  => [
@@ -42,9 +39,9 @@ $produtos = [
         'preco'     => 150.00,
         'thumb'     => 'thumb-3',
         'exemplos'  => [
-            ['titulo' => 'Ilustração Retrato',    'thumb' => 'thumb-3'],
-            ['titulo' => 'Ilustração Cena',       'thumb' => 'thumb-1'],
-            ['titulo' => 'Ilustração Conceitual', 'thumb' => 'thumb-2'],
+            ['titulo' => 'Ilustração Full Body',    'thumb' => 'thumb-3'],
+            ['titulo' => 'Ilustração Half Body',       'thumb' => 'thumb-1'],
+            ['titulo' => 'Ilustração Head', 'thumb' => 'thumb-2'],
         ]
     ],
     [
@@ -93,14 +90,13 @@ $produtos = [
 $artista = [
     'nome'        => 'Stellarune',
     'profissao'   => 'Artista Digital & Illustradora',
-    'bio'         => 'Olá! Sou a Stellarune, artista digital apaixonada por dar vida a personagens e universos únicos. Trabalho com comissões desde 2021.',
-    'bio2'        => 'Meu estilo mistura elementos de anime, fantasia e ficção científica. Cada arte é feita com carinho e atenção aos detalhes.',
-    'habilidades' => ['Ilustração Digital', 'Character Design', 'Concept Art', 'Chibi', 'Pixel Art'],
-    'softwares'   => ['Clip Studio Paint', 'Procreate', 'Adobe Photoshop'],
+    'bio'         => 'Olá! Eu sou a @/Stellarune, artista digital apaixonada por dar vida a personagens e universos únicos. Desenho desde os 10 anos e iniciei o trabalho com comissões esse ano.',
+    'bio2'        => 'Meu estilo mistura elementos de anime, fantasia e ficção. Cada arte é feita com carinho e atenção aos detalhes.',
+    'habilidades' => ['Ilustração Digital', 'Character Design', 'Concept Art', 'Chibi'],
+    'softwares'   => ['Clip Studio Paint'],
     'redes'       => [
         'twitter'    => '#',
         'instagram'  => '#',
-        'deviantart' => '#',
         'ko-fi'      => '#',
     ],
     'disponivel'  => true,
@@ -109,7 +105,7 @@ $artista = [
 
 // ARRAY DE FAQ (perguntas frequentes — usado na página de Contato)
 $faq = [
-    ['pergunta' => 'Quanto tempo leva?',       'resposta' => 'De 3 a 14 dias dependendo da complexidade.'],
+    ['pergunta' => 'Quanto tempo leva?',       'resposta' => 'De 5 a 20 dias dependendo da complexidade.'],
     ['pergunta' => 'Como funciona o pagamento?','resposta' => '50% antes de começar e 50% na entrega. Aceito PIX e PayPal.'],
     ['pergunta' => 'Posso usar comercialmente?','resposta' => 'Sim! Basta informar no pedido. Há um acréscimo no valor.'],
     ['pergunta' => 'Vocês fazem reembolso?',   'resposta' => 'Total antes de iniciar. Parcial após o início, conforme o progresso.'],
