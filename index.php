@@ -18,7 +18,12 @@
 
     <?php
         $nome = "Stellarune";
+        require 'includes/config.php';
+        require 'includes/dados.php';
         require 'includes/header.php';
+
+        // Mostra só os 3 primeiros como destaque
+        $destaques = array_slice($produtos, 0, 3);
     ?>
 
     <!-- HERO -->
@@ -56,8 +61,8 @@
                 </p>
 
                 <div class="buttons">
-                    <a href="#" class="btn btn-primary">Explorar Catálogo</a>
-                    <a href="#" class="btn btn-secondary">Categorias</a>
+                    <a href="exemplos.php" class="btn btn-primary">Explorar Catálogo</a>
+                    <a href="exemplos.php" class="btn btn-secondary">Categorias</a>
                 </div>
 
             </div>
@@ -79,47 +84,26 @@
 
             <div class="product-grid">
 
-                <!-- CARD 1 -->
+                <!-- FOREACH: percorre os destaques vindos do banco de dados -->
+                <?php foreach ($destaques as $item): ?>
+                <?php $linkProduto = ($item['categoria'] === 'Splash Art') ? 'erro.php' : 'produto.php?id=' . $item['id']; ?>
                 <div class="product-card">
-                    <div class="product-thumb thumb-1"></div>
+                    <?php if (!empty($item['imagem'])): ?>
+                        <div class="product-thumb" style="background-image: url('<?= htmlspecialchars($item['imagem']) ?>'); background-size: cover; background-position: top center;"></div>
+                    <?php else: ?>
+                        <div class="product-thumb <?= $item['thumb'] ?>"></div>
+                    <?php endif; ?>
                     <div class="product-content">
-                        <span class="category">Splash Art</span>
-                        <h3>Splash Art de Personagem</h3>
-                        <p>Splash Arts feitas para uso privado ou comercial.</p>
+                        <span class="category"><?= htmlspecialchars($item['categoria']) ?></span>
+                        <h3><?= htmlspecialchars($item['nome']) ?></h3>
+                        <p><?= htmlspecialchars($item['descricao']) ?></p>
                         <div class="price">
-                            <strong>R$ 100,00</strong>
-                            <a href="#" class="btn btn-primary">Ver</a>
+                            <strong><?= formatarPreco($item['preco']) ?></strong>
+                            <a href="<?= $linkProduto ?>" class="btn btn-primary">Ver</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- CARD 2 -->
-                <div class="product-card">
-                    <div class="product-thumb thumb-2"></div>
-                    <div class="product-content">
-                        <span class="category">Chibi</span>
-                        <h3>Chibi Personalizado do seu personagem favorito</h3>
-                        <p>Chibis feitos para uso privado ou comercial.</p>
-                        <div class="price">
-                            <strong>R$ 50,00</strong>
-                            <a href="#" class="btn btn-primary">Ver</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CARD 3 -->
-                <div class="product-card">
-                    <div class="product-thumb thumb-3"></div>
-                    <div class="product-content">
-                        <span class="category">Ilustração</span>
-                        <h3>Ilustração Personalizada do seu personagem favorito</h3>
-                        <p>Ilustrações feitas para uso privado ou comercial.</p>
-                        <div class="price">
-                            <strong>R$ 150,00</strong>
-                            <a href="#" class="btn btn-primary">Ver</a>
-                        </div>
-                    </div>
-                </div>
+                <?php endforeach; ?>
 
             </div>
 

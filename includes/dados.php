@@ -7,24 +7,13 @@
 $produtos = [
     [
         'id'        => 1,
-        'nome'      => 'Splash Art de Personagem',
-        'categoria' => 'Splash Art',
-        'descricao' => 'Splash Arts feitas para uso privado ou comercial.',
-        'preco'     => 100.00,
-        'thumb'     => 'thumb-1',
-        'exemplos'  => [
-            ['titulo' => 'Splash Art Fantasia',    'thumb' => 'thumb-1'],
-            ['titulo' => 'Splash Art Hoyoverse',       'thumb' => 'thumb-2'],
-            ['titulo' => 'Splash Art Próprio','thumb' => 'thumb-3'],
-        ]
-    ],
-    [
-        'id'        => 2,
         'nome'      => 'Chibi Personalizado',
         'categoria' => 'Chibi',
         'descricao' => 'Chibis do seu OC ou personagem favorito.',
         'preco'     => 50.00,
         'thumb'     => 'thumb-2',
+        'imagem'    => 'imgs/chibi.png',
+        'prazo'     => 1, // semana
         'exemplos'  => [
             ['titulo' => 'Chibi Casal',      'thumb' => 'thumb-2'],
             ['titulo' => 'Chibi Mascote',    'thumb' => 'thumb-3'],
@@ -32,55 +21,32 @@ $produtos = [
         ]
     ],
     [
-        'id'        => 3,
+        'id'        => 2,
         'nome'      => 'Ilustração Personalizada',
         'categoria' => 'Ilustração',
         'descricao' => 'Ilustrações completas do seu personagem favorito.',
         'preco'     => 150.00,
         'thumb'     => 'thumb-3',
+        'imagem'    => 'imgs/ilustracao.png',
+        'prazo'     => 2, // semanas
         'exemplos'  => [
-            ['titulo' => 'Ilustração Full Body',    'thumb' => 'thumb-3'],
-            ['titulo' => 'Ilustração Half Body',       'thumb' => 'thumb-1'],
-            ['titulo' => 'Ilustração Head', 'thumb' => 'thumb-2'],
+            ['titulo' => 'Ilustração Full Body', 'thumb' => 'thumb-3'],
+            ['titulo' => 'Ilustração Half Body', 'thumb' => 'thumb-1'],
+            ['titulo' => 'Ilustração Head',      'thumb' => 'thumb-2'],
         ]
     ],
     [
-        'id'        => 4,
-        'nome'      => 'Ícone / Avatar',
-        'categoria' => 'Ícone',
-        'descricao' => 'Ícones personalizados para redes sociais e streams.',
-        'preco'     => 35.00,
+        'id'        => 3,
+        'nome'      => 'Splash Art de Personagem',
+        'categoria' => 'Splash Art',
+        'descricao' => 'Splash Arts feitas para uso privado ou comercial.',
+        'preco'     => 100.00,
         'thumb'     => 'thumb-1',
+        'prazo'     => 3, // semanas (3 ou mais)
         'exemplos'  => [
-            ['titulo' => 'Avatar Animado', 'thumb' => 'thumb-1'],
-            ['titulo' => 'Pack de Ícones', 'thumb' => 'thumb-2'],
-            ['titulo' => 'Ícone VTuber',   'thumb' => 'thumb-3'],
-        ]
-    ],
-    [
-        'id'        => 5,
-        'nome'      => 'Ref Sheet',
-        'categoria' => 'Ref Sheet',
-        'descricao' => 'Ficha de referência completa do seu personagem.',
-        'preco'     => 200.00,
-        'thumb'     => 'thumb-2',
-        'exemplos'  => [
-            ['titulo' => 'Ref Sheet Simples',  'thumb' => 'thumb-2'],
-            ['titulo' => 'Ref Sheet Completa', 'thumb' => 'thumb-3'],
-            ['titulo' => 'Ref Sheet Fursona',  'thumb' => 'thumb-1'],
-        ]
-    ],
-    [
-        'id'        => 6,
-        'nome'      => 'Banner / Capa',
-        'categoria' => 'Banner',
-        'descricao' => 'Banners e capas para canais e redes sociais.',
-        'preco'     => 80.00,
-        'thumb'     => 'thumb-3',
-        'exemplos'  => [
-            ['titulo' => 'Banner Twitch', 'thumb' => 'thumb-3'],
-            ['titulo' => 'Capa YouTube',  'thumb' => 'thumb-1'],
-            ['titulo' => 'Banner Twitter','thumb' => 'thumb-2'],
+            ['titulo' => 'Splash Art Fantasia',  'thumb' => 'thumb-1'],
+            ['titulo' => 'Splash Art Hoyoverse', 'thumb' => 'thumb-2'],
+            ['titulo' => 'Splash Art Próprio',   'thumb' => 'thumb-3'],
         ]
     ],
 ];

@@ -20,12 +20,8 @@
     $nome = "Stellarune";
     require 'includes/dados.php';
     require 'includes/header.php';
-
-    $exemplos = [
-        ['id' => 1, 'nome' => 'Ilustração',  'categoria' => 'Ilustração', 'descricao' => 'Ilustrações completas e personalizadas do seu personagem.', 'preco' => 150.00, 'thumb' => 'thumb-3'],
-        ['id' => 2, 'nome' => 'Chibi',        'categoria' => 'Chibi',       'descricao' => 'Versão fofa e compacta do seu personagem no estilo chibi.', 'preco' => 50.00,  'thumb' => 'thumb-2'],
-        ['id' => 3, 'nome' => 'Splash Art',   'categoria' => 'Splash Art',  'descricao' => 'Arte de impacto com composição dramática e fundo elaborado.', 'preco' => 100.00, 'thumb' => 'thumb-1'],
-    ];
+    // Filtro de prazo é feito em JavaScript no navegador (ver assets/js/script.js).
+    // O PHP só entrega TODOS os produtos com o atributo data-prazo em cada card.
 ?>
 
     <section class="hero">
@@ -40,16 +36,40 @@
 
     <section class="products">
         <div class="container">
-            <div class="product-grid">
 
-                <?php foreach ($exemplos as $item): ?>
-                <a href="produto.php?id=<?= $item['id'] ?>" style="text-decoration: none;">
+            <!-- FILTRO POR PRAZO DE ENTREGA (filtragem 100% em JS, sem reload) -->
+            <div class="d-flex flex-wrap align-items-center gap-2 justify-content-center mb-4">
+                <label for="filtroPrazo" class="fw-bold" style="color: var(--text-secondary);">Filtrar por prazo de entrega:</label>
+                <select id="filtroPrazo" class="form-select" style="max-width: 280px; background: rgba(0,0,0,0.2); color: var(--text-primary); border-color: var(--border);">
+                    <option value="0">Todos os prazos</option>
+                    <option value="1">Até 1 semana</option>
+                    <option value="2">Até 2 semanas</option>
+                    <option value="3">3 semanas ou mais (todos)</option>
+                </select>
+            </div>
+
+            <p id="msgVazio" class="text-center" style="color: var(--text-muted); display: none;">
+                Nenhuma comissão encontrada para esse prazo.
+            </p>
+
+            <div class="product-grid" id="gridProdutos">
+
+                <?php foreach ($produtos as $item): ?>
+                <?php $linkProduto = ($item['categoria'] === 'Splash Art') ? 'erro.php' : 'produto.php?id=' . $item['id']; ?>
+                <a href="<?= $linkProduto ?>" style="text-decoration: none;" class="produto-link" data-prazo="<?= $item['prazo'] ?>">
                     <div class="product-card">
-                        <div class="product-thumb <?= $item['thumb'] ?>"></div>
+                        <div class="product-thumb <?= empty($item['imagem']) ? $item['thumb'] : '' ?>">
+                            <?php if (!empty($item['imagem'])): ?>
+                                <img src="<?= htmlspecialchars($item['imagem']) ?>" alt="<?= htmlspecialchars($item['nome']) ?>">
+                            <?php endif; ?>
+                        </div>
                         <div class="product-content">
-                            <span class="category"><?= $item['categoria'] ?></span>
-                            <h3><?= $item['nome'] ?></h3>
-                            <p><?= $item['descricao'] ?></p>
+                            <span class="category"><?= htmlspecialchars($item['categoria']) ?></span>
+                            <h3><?= htmlspecialchars($item['nome']) ?></h3>
+                            <p><?= htmlspecialchars($item['descricao']) ?></p>
+                            <p style="font-size:0.8rem; color: var(--text-muted);">
+                                <i class="bi bi-clock"></i> Prazo: <?= $item['prazo'] ?> semana<?= $item['prazo'] > 1 ? 's' : '' ?>
+                            </p>
                             <div class="price">
                                 <strong><?= formatarPreco($item['preco']) ?></strong>
                                 <span style="font-size:0.8rem; color: var(--text-muted);">Ver detalhes →</span>

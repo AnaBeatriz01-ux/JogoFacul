@@ -1,11 +1,11 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 
 
  <footer>
 
         <div class="container">
-            <span class="footer-logo"✦<?= $nome ?></span>
+            <span class="footer-logo">✦<?= $nome ?></span>
 
             © 2026 - Stellarune Commissions
 
